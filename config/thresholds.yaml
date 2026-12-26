@@ -1,0 +1,85 @@
+# Water Quality Thresholds Configuration
+# Sources:
+# - BIS IS 10500:2012 (Drinking Water Specification, Second Revision)
+# - WHO Guidelines for Drinking-water Quality (4th ed. + 1st/2nd addenda)
+# - CPCB Designated Best Use Water Quality Criteria (India)
+
+use_cases:
+  drinking:
+    description: "Potable / drinking water monitoring (risk indicator only; not proof of potability)"
+    parameters:
+      ph:
+        min: 6.5
+        max: 8.5
+        unit: "S.U."
+        standard: "BIS IS 10500:2012 (Acceptable: 6.5-8.5; No relaxation); WHO (6.5-8.5)"
+      turbidity:
+        max: 1.0
+        warning: 0.5
+        critical: 5.0
+        unit: "NTU"
+        standard: "BIS IS 10500:2012 (Acceptable: 1 NTU, Permissible: 5 NTU); WHO (<1 NTU)"
+      tds:
+        max: 500.0
+        critical: 2000.0
+        unit: "mg/L"
+        standard: "BIS IS 10500:2012 (Acceptable: 500 mg/L, Permissible: 2000 mg/L)"
+      conductivity:
+        max: 770.0
+        critical: 3000.0
+        unit: "uS/cm"
+        standard: "Derived from BIS IS 10500 TDS via TDS ~= 0.65 * EC"
+      temperature:
+        min: 5.0
+        max: 35.0
+        unit: "C"
+        standard: "Operational sensor/aesthetic range (WHO)"
+      dissolved_oxygen:
+        min: 5.0
+        unit: "mg/L"
+        standard: "WHO / CPCB Class A (>=6 mg/L) operational indicator"
+      orp:
+        min: 200.0
+        max: 800.0
+        unit: "mV"
+        standard: "WHO operational disinfection indicator (optional)"
+
+  river:
+    description: "Surface / river water quality monitoring"
+    parameters:
+      ph:
+        min: 6.5
+        max: 8.5
+        unit: "S.U."
+        standard: "CPCB Designated Best Use (Class A/B/C: 6.5-8.5)"
+      turbidity:
+        max: 10.0
+        critical: 50.0
+        unit: "NTU"
+        standard: "CPCB / USGS surface water operational threshold"
+      tds:
+        max: 1500.0
+        critical: 2100.0
+        unit: "mg/L"
+        standard: "CPCB Class E / Irrigation tolerance (2100 mg/L)"
+      conductivity:
+        max: 2250.0
+        critical: 3200.0
+        unit: "uS/cm"
+        standard: "CPCB Class E Electrical Conductivity (max 2250 uS/cm)"
+      temperature:
+        min: 2.0
+        max: 40.0
+        unit: "C"
+        standard: "CPCB thermal discharge / ambient river range"
+      dissolved_oxygen:
+        min: 4.0
+        warning: 5.0
+        critical: 2.0
+        unit: "mg/L"
+        standard: "CPCB Designated Best Use (Class B >=5 mg/L, Class C >=4 mg/L)"
+      orp:
+        min: 100.0
+        max: 700.0
+        unit: "mV"
+        standard: "Operational redox indicator (optional)"
